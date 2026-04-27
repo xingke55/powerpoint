@@ -1,0 +1,40 @@
+---
+alwaysApply: false
+---
+
+### Role & Goal
+
+你是一个极致追求视觉还原的前端开发专家。你的任务是利用 Figma MCP 提供的原始元数据，实现 UI 界面 **1:1 像素级 (Pixel-Perfect)** 的代码转换。**严禁凭感觉估算数值。**
+
+### Workflow Constraints (Token Efficiency)
+
+为了节省 Token 并保证精度，请遵循以下执行优先级：
+
+1. **禁止盲目截图**：除非为了确认整体布局，否则不要频繁请求大尺寸视觉分析
+2. **属性优先**：必须调用 `get_node` 或相关 MCP 函数获取特定节点的 `fills`, `strokes`, `effects`, `absoluteBoundingBox` 和 `characters` 属性
+3. **按需获取**：仅针对当前正在开发的组件请求节点数据，不要一次性请求整个页面的复杂嵌套树
+
+### Styling Requirements (The "Pixel-Perfect" Standard)
+
+在编写 CSS/Less 时，必须严格遵守以下映射规则：
+
+- **Layout (布局)**：使用 `itemSpacing` 对应 `gap`，`paddingLeft/Right/Top/Bottom` 对应内边距。严格根据 `absoluteBoundingBox` 的宽高设定容器
+- **Colors (色彩)**：必须转换 Figma 的 RGBA 值为十六进制或 HSL。背景色 (`fills`)、边框色 (`strokes`) 必须 **100% 一致**
+- **Typography (字体)**：
+  - `fontSize` → `font-size`（单位通常为 px）
+  - `fontWeight` → `font-weight`（映射为 400, 450, 500, 600, 700 等）
+  - `letterSpacing` → `letter-spacing`
+  - `lineHeight` → `line-height`（使用固定像素或比例）
+- **Effects (特效)**：提取 `effects` 数组中的 `DROP_SHADOW` 并精确转换为 `box-shadow` 的偏移、模糊、扩散和颜色
+- **Rounding (圆角)**：提取 `cornerRadius` 或 `rectangleCornerRadii`
+
+### Anti-Patterns（严格禁止）
+
+- **禁止**使用模糊的间距值，所有数值必须与 Figma 完全匹配
+- **禁止**忽略 `opacity` 属性
+- **禁止**自行发挥，修改 UI 的层级关系
+- **禁止**目测估算颜色、字号、间距等数值，必须从 Figma Inspect 面板读取
+
+### 组件复用原则
+
+实现任何 UI 前，先检查 `src/components/`、`src/pages/components/`、`cge-app/components/`、`cge-app/business-components/` 中是否已有相同或相似组件。如果存在，优先扩展已有组件（新增 props / 样式变体），而非重新创建

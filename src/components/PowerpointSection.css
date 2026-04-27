@@ -1,0 +1,285 @@
+.ppt-section {
+  background: #ffffff;
+  min-height: 699px;
+  position: relative;
+}
+
+.ppt-section__content {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  left: 50%;
+  position: absolute;
+  text-align: center;
+  top: 80px;
+  transform: translateX(-50%);
+  width: 768px;
+  z-index: 3;
+}
+
+.ppt-section__content h2 {
+  color: #b1470e;
+  font-family: var(--font-heading);
+  font-size: 52px;
+  font-weight: 500;
+  letter-spacing: 0.52px;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.ppt-section__content p {
+  color: #3f3f3f;
+  font-family: var(--font-text);
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: -0.48px;
+  line-height: 24px;
+  margin: 0;
+  width: 768px;
+}
+
+.ppt-section__cta {
+  align-items: center;
+  background: #4b1e06;
+  border: 0;
+  border-radius: 8px;
+  color: #fbfbfb;
+  cursor: pointer;
+  display: inline-flex;
+  gap: 8px;
+  height: 42px;
+  justify-content: center;
+  padding: 0 24px;
+}
+
+.ppt-section__cta span {
+  font-family: var(--font-text);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.42px;
+  line-height: 20px;
+}
+
+.ppt-section__cta svg {
+  height: 20px;
+  width: 20px;
+}
+
+.ppt-section__badge {
+  display: flex;
+  height: 100px;
+  left: 50%;
+  position: absolute;
+  top: 217px;
+  transform: translateX(-50%);
+  width: 222.74px;
+  z-index: 2;
+}
+
+.badge-half {
+  flex: 1;
+  height: 100%;
+}
+
+.badge-half--left {
+  background: linear-gradient(135deg, #d06f3d 0%, #b1470e 100%);
+  border-radius: 34px 0 0 34px;
+}
+
+.badge-half--right {
+  background: linear-gradient(315deg, #8f3a0c 0%, #351504 100%);
+  border-radius: 0 34px 34px 0;
+}
+
+.ppt-footer {
+  background: #ffffff;
+  border-top: 1px solid #ebebeb;
+  height: 168px;
+  left: 64px;
+  position: absolute;
+  right: 64px;
+  top: 499px;
+}
+
+.ppt-footer__top {
+  align-items: center;
+  display: flex;
+  height: 56px;
+  justify-content: space-between;
+}
+
+.ppt-footer__brand {
+  align-items: center;
+  display: inline-flex;
+  gap: 12px;
+}
+
+.ppt-footer__logo {
+  background: linear-gradient(135deg, #b1470e 0%, #351504 100%);
+  border-radius: 6px;
+  height: 24px;
+  width: 24px;
+}
+
+.ppt-footer__brand span {
+  color: #202020;
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.2px;
+  line-height: 1;
+}
+
+.ppt-footer__contact {
+  align-items: center;
+  display: inline-flex;
+  gap: 24px;
+}
+
+.ppt-footer__contact a {
+  color: #5e5e5e;
+  font-family: var(--font-text);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.ppt-footer__contact button {
+  background: none;
+  border: 0;
+  color: #202020;
+  cursor: pointer;
+  font-family: var(--font-text);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.ppt-footer__social {
+  display: inline-flex;
+  gap: 16px;
+}
+
+.ppt-footer__social span {
+  background: #d7d7d7;
+  border-radius: 50%;
+  display: inline-block;
+  height: 24px;
+  width: 24px;
+}
+
+.ppt-footer__bottom {
+  align-items: center;
+  border-top: 1px solid #ebebeb;
+  display: flex;
+  height: 24px;
+  justify-content: space-between;
+  margin-top: 32px;
+  padding-top: 4px;
+}
+
+.ppt-footer__bottom span {
+  color: #7d7d7d;
+  font-family: var(--font-text);
+  font-size: 12px;
+  letter-spacing: -0.24px;
+}
+
+.ppt-footer__links {
+  display: inline-flex;
+  gap: 16px;
+}
+
+.ppt-footer__links button {
+  background: none;
+  border: 0;
+  color: #7d7d7d;
+  cursor: pointer;
+  font-family: var(--font-text);
+  font-size: 12px;
+  letter-spacing: -0.24px;
+  padding: 0;
+}
+
+@media (max-width: 1200px) {
+  .ppt-section {
+    min-height: 760px;
+  }
+
+  .ppt-section__content {
+    left: 24px;
+    right: 24px;
+    top: 64px;
+    transform: none;
+    width: auto;
+  }
+
+  .ppt-section__content p {
+    width: auto;
+  }
+
+  .ppt-section__badge {
+    top: 290px;
+  }
+
+  .ppt-footer {
+    left: 24px;
+    right: 24px;
+    top: 540px;
+  }
+}
+
+@media (max-width: 768px) {
+  .ppt-section {
+    min-height: 880px;
+  }
+
+  .ppt-section__content {
+    gap: 16px;
+    left: 16px;
+    right: 16px;
+    top: 48px;
+  }
+
+  .ppt-section__content h2 {
+    font-size: 32px;
+    letter-spacing: 0.32px;
+  }
+
+  .ppt-section__content p {
+    font-size: 14px;
+    letter-spacing: -0.28px;
+    line-height: 20px;
+  }
+
+  .ppt-section__badge {
+    top: 270px;
+  }
+
+  .ppt-footer {
+    height: auto;
+    left: 16px;
+    right: 16px;
+    top: 470px;
+  }
+
+  .ppt-footer__top {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+    height: auto;
+    padding: 12px 0;
+  }
+
+  .ppt-footer__contact,
+  .ppt-footer__bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ppt-footer__bottom {
+    height: auto;
+    margin-top: 8px;
+    padding-bottom: 12px;
+  }
+}
