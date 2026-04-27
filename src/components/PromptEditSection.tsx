@@ -1,5 +1,13 @@
 import "./PromptEditSection.css";
 
+const imgArrowForward = "https://www.figma.com/api/mcp/asset/945ed546-3035-4985-9db8-5c5a205e2cf2";
+const imgAdd = "https://www.figma.com/api/mcp/asset/cab92b79-c9cd-4c36-8229-f5c13e79c1fa";
+const imgMicNone = "https://www.figma.com/api/mcp/asset/1f3a761f-0e5e-47c4-ab91-f86bb686ae0d";
+const imgUnion = "https://www.figma.com/api/mcp/asset/a62b63de-c988-4e38-beee-006e84148bff";
+const imgGenerateSpark = "https://www.figma.com/api/mcp/asset/2cf5c738-1b03-46b0-94ff-7b3ae8871ff2";
+const imgFrameLeft = "https://www.figma.com/api/mcp/asset/9d95b110-c14e-4034-bc42-b201e9f5f338";
+const imgFrameRight = "https://www.figma.com/api/mcp/asset/6e899cf1-0153-43aa-8f5c-7c82e19b36e5";
+
 function PromptEditSection() {
   return (
     <section className="prompt-edit" data-node-id="3224:790">
@@ -14,15 +22,7 @@ function PromptEditSection() {
           </div>
           <button className="prompt-edit__cta" type="button" data-node-id="3224:800">
             <span data-node-id="3224:802">Start for free</span>
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" data-node-id="3224:803">
-              <path
-                d="M8 12H16M16 12L12.8 8.8M16 12L12.8 15.2"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
+            <img src={imgArrowForward} alt="" aria-hidden="true" />
           </button>
         </div>
 
@@ -36,7 +36,7 @@ function PromptEditSection() {
 
           <article className="prompt-bubble prompt-bubble--white" data-node-id="3224:806">
             <div className="prompt-bubble__icon" data-node-id="3224:809">
-              +
+              <img src={imgAdd} alt="" />
             </div>
             <p data-node-id="3224:812">
               Change the slide text and layout to make the presentation clearer
@@ -48,13 +48,18 @@ function PromptEditSection() {
           <article className="prompt-bubble prompt-bubble--ghost prompt-bubble--ghost-2" data-node-id="3224:793" />
           <article className="prompt-bubble prompt-bubble--ghost prompt-bubble--ghost-3" data-node-id="3224:792" />
 
+          <article className="prompt-bubble prompt-bubble--voice" data-node-id="3224:813">
+            <div className="prompt-voice-icon">
+              <img src={imgMicNone} alt="" />
+            </div>
+            <img src={imgUnion} alt="" className="prompt-voice-lines" />
+          </article>
+
+          <img src={imgFrameLeft} alt="" className="prompt-tail prompt-tail--left" />
+          <img src={imgFrameRight} alt="" className="prompt-tail prompt-tail--right" />
+
           <div className="prompt-edit__generate" data-node-id="3224:829">
-            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true" data-node-id="3224:830">
-              <path
-                d="M16 4L19.2 12.8L28 16L19.2 19.2L16 28L12.8 19.2L4 16L12.8 12.8L16 4Z"
-                fill="currentColor"
-              />
-            </svg>
+            <img src={imgGenerateSpark} alt="" />
             <button type="button" data-node-id="3224:831">
               Generate
             </button>

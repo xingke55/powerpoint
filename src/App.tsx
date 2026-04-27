@@ -1,7 +1,7 @@
-// import PowerpointSection from "./components/PowerpointSection";
-// import PromptEditSection from "./components/PromptEditSection";
-// import RefreshSlidesSection from "./components/RefreshSlidesSection";
 import ShowcaseCollage from "./components/ShowcaseCollage";
+import PowerpointSection from "./components/PowerpointSection";
+import PromptEditSection from "./components/PromptEditSection";
+import RefreshSlidesSection from "./components/RefreshSlidesSection";
 import TemplateSection from "./components/TemplateSection";
 import WorkStuckSection from "./components/WorkStuckSection";
 import "./App.css";
@@ -12,9 +12,9 @@ function App() {
       <ShowcaseCollage />
       <WorkStuckSection />
       <TemplateSection />
-      {/* <RefreshSlidesSection />
+      <RefreshSlidesSection />
       <PromptEditSection />
-      <PowerpointSection /> */}
+      <PowerpointSection />
     </main>
   );
 }
