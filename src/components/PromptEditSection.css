@@ -1,6 +1,9 @@
 .prompt-edit {
   background: #ffffff;
+  box-sizing: border-box;
+  overflow-x: hidden;
   padding: 64px;
+  width: 100%;
 }
 
 .prompt-edit__card {
@@ -9,6 +12,7 @@
   height: 400px;
   overflow: hidden;
   position: relative;
+  width: 100%;
 }
 
 .prompt-edit__left {
@@ -84,6 +88,7 @@
 
 .prompt-edit__right {
   inset: 0;
+  overflow: hidden;
   position: absolute;
 }
 

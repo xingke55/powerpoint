@@ -1,7 +1,9 @@
 .ppt-section {
+  box-sizing: border-box;
   min-height: 699px;
   overflow: hidden;
   position: relative;
+  width: 100%;
 }
 
 .ppt-section__bg {
@@ -34,7 +36,7 @@
   text-align: center;
   top: 80px;
   transform: translateX(-50%);
-  width: 768px;
+  width: min(768px, calc(100% - 128px));
   z-index: 3;
 }
 

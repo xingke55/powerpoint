@@ -10,34 +10,82 @@
   background: #f5f5f5;
   border-radius: 16px;
   height: 448px;
+  display: flex;
   overflow: hidden;
   position: relative;
+  justify-content: center;
+  align-items: center;
   width: 653px;
 }
 
-.template-bg-rings {
-  border: 1px solid #e1e1e1;
-  border-radius: 999px;
-  height: 352px;
-  left: 50%;
+.template-shadow-group {
+  height: 389.516px;
+  left: 126.98px;
+  position: absolute;
+  top: 29.24px;
+  width: 389.516px;
+}
+
+.template-rings-shell {
+  height: 351.803px;
+  left: 204.8px;
+  position: absolute;
+  top: 22.38px;
+  width: 351.803px;
+}
+
+.template-bg-ring {
+  border: 1.073px solid #e1e1e1;
+  border-radius: 6514.215px;
   opacity: 0.5;
   position: absolute;
-  top: 22px;
-  transform: translateX(-50%);
-  width: 352px;
 }
 
-.template-bg-rings::before,
-.template-bg-rings::after {
-  border: 1px solid #e1e1e1;
-  border-radius: 999px;
-  content: "";
-  inset: 26px;
-  position: absolute;
+.template-bg-ring.ring-1 {
+  height: 351.803px;
+  inset: 0;
 }
 
-.template-bg-rings::after {
-  inset: 52px;
+.template-bg-ring.ring-2 {
+  height: 299.684px;
+  left: 26.06px;
+  top: 26.06px;
+  width: 299.684px;
+}
+
+.template-bg-ring.ring-3 {
+  height: 247.565px;
+  left: 52.12px;
+  top: 52.12px;
+  width: 247.565px;
+}
+
+.template-bg-ring.ring-4 {
+  height: 195.446px;
+  left: 78.18px;
+  top: 78.18px;
+  width: 195.446px;
+}
+
+.template-bg-ring.ring-5 {
+  height: 143.327px;
+  left: 104.24px;
+  top: 104.24px;
+  width: 143.327px;
+}
+
+.template-bg-ring.ring-6 {
+  height: 91.208px;
+  left: 130.3px;
+  top: 130.3px;
+  width: 91.208px;
+}
+
+.template-bg-ring.ring-7 {
+  height: 39.089px;
+  left: 156.12px;
+  top: 156.74px;
+  width: 39.089px;
 }
 
 .template-upload-card {
@@ -47,8 +95,8 @@
   box-shadow: 0 8.584px 17.169px rgba(0, 0, 0, 0.05);
   padding: 20px 17px;
   position: absolute;
-  right: 172px;
-  top: 160px;
+  right: 120.69px;
+  top: 66px;
   width: 408.831px;
   z-index: 3;
 }
@@ -57,9 +105,18 @@
   border-width: 1.073px;
   border-radius: 12.877px;
   filter: blur(1.073px);
-  opacity: 0.9;
-  right: 193px;
-  top: 118px;
+  opacity: 1;
+  right: 193.15px;
+  top: 140px;
+  width: 365.909px;
+  z-index: 2;
+
+  border-width: 1.073px;
+  border-radius: 12.877px;
+  filter: blur(1.073px);
+  opacity: 1;
+  right: 145.15px;
+  top: 20px;
   width: 365.909px;
   z-index: 2;
 }
@@ -67,7 +124,7 @@
 .template-upload-card__row {
   align-items: center;
   display: flex;
-  gap: 10px;
+  gap: 14.429px;
 }
 
 .template-file-icon {
@@ -78,16 +135,15 @@
   width: 38.478px;
 }
 
-.template-file-icon::before {
-  border: 2px solid #ffffff;
-  border-radius: 2px;
-  content: "";
-  height: 14px;
-  left: 50%;
-  position: absolute;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  width: 12px;
+.template-file-icon--back {
+  border-radius: 6.438px;
+  height: 34.338px;
+  width: 34.338px;
+}
+
+.template-file-icon img {
+  height: 100%;
+  width: 100%;
 }
 
 .template-upload-card__row span {
@@ -100,8 +156,9 @@
 }
 
 .template-close {
-  color: #7d7d7d !important;
+  height: 24.049px;
   margin-left: auto;
+  width: 24.049px;
 }
 
 .template-upload-card p {
@@ -114,22 +171,43 @@
 }
 
 .template-center-logo {
-  align-items: center;
-  background: radial-gradient(circle at 30% 30%, #c75626, #b1470e);
-  border-radius: 50%;
-  color: #ffffff;
-  display: flex;
-  font-family: var(--font-heading);
-  font-size: 64px;
-  font-weight: 700;
-  height: 99.585px;
-  justify-content: center;
-  left: 272px;
-  line-height: 1;
+  left: 50%;
   position: absolute;
-  top: 201px;
-  width: 99.585px;
+
   z-index: 4;
+  transform: translate(-50%, -50%);
+  top: 50%;
+}
+
+.template-center-logo__bg {
+  height: 99.585px;
+  width: 99.585px;
+}
+
+.template-center-logo__glyph {
+  height: 49.299px;
+  left: 31.12px;
+  overflow: hidden;
+  position: absolute;
+  top: 24.68px;
+  width: 44.806px;
+}
+
+.template-center-logo__glyph img {
+  inset: 0;
+  position: absolute;
+}
+
+.template-center-logo__glyph span {
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: 1.617px;
+  height: 26.277px;
+  left: -5.05px;
+  mix-blend-mode: overlay;
+  opacity: 0.8;
+  position: absolute;
+  top: 0;
+  width: 32.341px;
 }
 
 .template-pill {
@@ -144,6 +222,31 @@
   z-index: 5;
 }
 
+.template-pill img {
+  height: 27.899px;
+  width: 27.899px;
+}
+
+.template-pill--style {
+  left: 234.28px;
+  top: 366.45px;
+}
+
+.template-pill--color {
+  left: 121.61px;
+  top: 264.51px;
+}
+
+.template-pill--font {
+  left: 439.24px;
+  top: 239.83px;
+}
+
+.template-pill--layout {
+  left: 416.7px;
+  top: 341.77px;
+}
+
 .template-pill span:last-child {
   color: #1d1d20;
   font-family: var(--font-text);
@@ -152,73 +255,37 @@
   letter-spacing: -0.5022px;
 }
 
-.dot {
-  border-radius: 50%;
-  height: 27.899px;
-  width: 27.899px;
+.template-blur-chip {
+  backdrop-filter: blur(2.79px);
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 8.37px;
+  height: 50.219px;
+  position: absolute;
+  width: 125.547px;
+  z-index: 1;
 }
 
-.icon-style {
-  background: radial-gradient(circle, #b1470e 20%, #e1e1e1 22%);
+.template-blur-chip--top-left {
+  left: 44px;
+  top: 201px;
 }
 
-.icon-color {
-  background: linear-gradient(135deg, #b1470e 45%, #ebebeb 45%);
+.template-blur-chip--top-right {
+  left: 493px;
+  top: 202px;
 }
 
-.icon-font {
-  align-items: center;
-  background: #f5f5f5;
-  display: flex;
-  justify-content: center;
-  position: relative;
-}
-
-.icon-font::before {
-  color: #b1470e;
-  content: "T";
-  font-family: var(--font-heading);
-  font-size: 20px;
-  font-weight: 700;
-}
-
-.icon-layout {
-  background: linear-gradient(
-    90deg,
-    #b1470e 0 30%,
-    #ebebeb 30% 60%,
-    #b1470e 60% 100%
-  );
-}
-
-.template-pill--style {
-  left: 234px;
-  top: 366px;
-}
-
-.template-pill--color {
-  left: 121px;
-  top: 264px;
-}
-
-.template-pill--font {
-  left: 439px;
-  top: 240px;
-}
-
-.template-pill--layout {
-  left: 417px;
-  top: 342px;
+.template-blur-chip--bottom-left {
+  left: 72.25px;
+  top: 337.48px;
 }
 
 .template-arrow {
-  border-left: 18px solid transparent;
-  border-right: 18px solid transparent;
-  border-top: 42px solid #c75626;
+  height: 54.782px;
+  left: 533.11px;
   position: absolute;
-  right: 183px;
-  top: 296px;
-  transform: rotate(-45deg);
+  top: 269.88px;
+  width: 54.511px;
   z-index: 6;
 }
 
@@ -368,6 +435,7 @@
 
   .template-upload-card--back,
   .template-pill,
+  .template-blur-chip,
   .template-arrow {
     display: none;
   }

@@ -1,5 +1,10 @@
 .app-sections {
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   gap: 0;
+  margin: 0 auto;
+  max-width: 1440px;
+  overflow-x: clip;
+  width: min(100%, 1440px);
 }

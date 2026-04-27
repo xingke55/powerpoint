@@ -50,9 +50,16 @@ function ShowcaseCollage() {
 
           <article className="card card--left-upper" data-node-id="3224:384">
             <div className="card__left-upper-content" data-node-id="3224:385">
-              <div className="card__left-upper-image-wrap" data-node-id="3224:386">
+              <div
+                className="card__left-upper-image-wrap"
+                data-node-id="3224:386"
+              >
                 <div className="card__left-upper-image-rotate">
-                  <img className="card__left-upper-image" src={img202604131332471} alt="" />
+                  <img
+                    className="card__left-upper-image"
+                    src={img202604131332471}
+                    alt=""
+                  />
                 </div>
               </div>
 
@@ -64,9 +71,18 @@ function ShowcaseCollage() {
               <div className="card__brand-slab" data-node-id="3224:388" />
 
               <div className="card__left-upper-lines" data-node-id="3224:389">
-                <span className="card__left-upper-line card__left-upper-line--full" data-node-id="3224:390" />
-                <span className="card__left-upper-line card__left-upper-line--short" data-node-id="3224:391" />
-                <span className="card__left-upper-line card__left-upper-line--long" data-node-id="3224:392" />
+                <span
+                  className="card__left-upper-line card__left-upper-line--full"
+                  data-node-id="3224:390"
+                />
+                <span
+                  className="card__left-upper-line card__left-upper-line--short"
+                  data-node-id="3224:391"
+                />
+                <span
+                  className="card__left-upper-line card__left-upper-line--long"
+                  data-node-id="3224:392"
+                />
               </div>
             </div>
           </article>
@@ -95,19 +111,36 @@ function ShowcaseCollage() {
                 <span>Performance</span>
                 <span>Review</span>
               </h3>
-              <div className="card__center-line card__center-line--long" data-node-id="3224:408" />
-              <div className="card__center-line card__center-line--short" data-node-id="3224:409" />
-              <div className="card__center-line card__center-line--mid" data-node-id="3224:410" />
+              <div
+                className="card__center-line card__center-line--long"
+                data-node-id="3224:408"
+              />
+              <div
+                className="card__center-line card__center-line--short"
+                data-node-id="3224:409"
+              />
+              <div
+                className="card__center-line card__center-line--mid"
+                data-node-id="3224:410"
+              />
             </div>
           </article>
 
           <div className="glass-cta" data-node-id="3224:412">
             <div className="glass-cta__shine" />
             <div className="glass-cta__actions" data-node-id="3224:423">
-              <button className="glass-cta__main" type="button" data-node-id="3224:424">
+              <button
+                className="glass-cta__main"
+                type="button"
+                data-node-id="3224:424"
+              >
                 Start for free
               </button>
-              <button className="glass-cta__icon" type="button" aria-label="Start for free">
+              <button
+                className="glass-cta__icon"
+                type="button"
+                aria-label="Start for free"
+              >
                 <span className="glass-cta__icon-arrow" data-node-id="3224:429">
                   <svg
                     viewBox="0 0 24 24"
