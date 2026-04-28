@@ -17,6 +17,49 @@
   align-items: center;
   width: 653px;
 }
+.template-section__visual .spic {
+  position: absolute;
+  display: flex;
+  z-index: 100;
+  width: 89px;
+  height: 89px;
+  transform: rotate(20.226deg);
+  padding: 16.688px 16.687px 16.687px 16.688px;
+  justify-content: center;
+  align-items: center;
+  top: 0px;
+  border-radius: 16.687px;
+  opacity: 0.5;
+  background: #b1470e;
+}
+.template-section__visual .bpic {
+  position: absolute;
+  z-index: 200;
+  display: flex;
+  width: 112px;
+  top: 40px;
+  height: 112px;
+  transform: rotate(-15deg);
+  padding: 21.001px 20.999px 20.999px 21.001px;
+  justify-content: center;
+  align-items: center;
+  border-radius: 21px;
+  background: #b1470e;
+}
+.template-section__visual .template-rings-inner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+}
+.template-section__visual .template-rings-outter {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
 
 .template-shadow-group {
   height: 389.516px;
@@ -173,10 +216,15 @@
 .template-center-logo {
   left: 50%;
   position: absolute;
-
+  width: 100px;
+  height: 100px;
   z-index: 4;
   transform: translate(-50%, -50%);
   top: 50%;
+}
+.template-center-logo img {
+  width: 100%;
+  height: 100%;
 }
 
 .template-center-logo__bg {

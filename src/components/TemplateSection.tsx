@@ -1,7 +1,6 @@
 import "./TemplateSection.css";
 import bgkimg from "../assets/pic/image.png";
-const imgGroup2085662447 =
-  "https://www.figma.com/api/mcp/asset/f8664fd1-c732-4656-8891-633a19cf7b91";
+
 const imgNote =
   "https://www.figma.com/api/mcp/asset/eb1fa573-154c-46c0-85df-762ddbeeef99";
 const imgClose =
@@ -10,7 +9,6 @@ const imgNote1 =
   "https://www.figma.com/api/mcp/asset/99dfa120-901f-4ae5-913c-2efb7ec2b400";
 const imgClose1 =
   "https://www.figma.com/api/mcp/asset/3a00ff5f-6bc9-4708-8a55-521208f046b1";
-
 const imgStyleIcon =
   "https://www.figma.com/api/mcp/asset/78a36302-af26-4ce0-8e0c-e9a5dc3fd047";
 const imgColorIcon =
@@ -19,18 +17,96 @@ const imgFontIcon =
   "https://www.figma.com/api/mcp/asset/9c57ff56-4ce4-42d9-b3dc-363e4f4e4033";
 const imgLayoutIcon =
   "https://www.figma.com/api/mcp/asset/e170b4c0-2c40-4c75-a254-90e4e43df4ad";
-const imgArrow =
-  "https://www.figma.com/api/mcp/asset/b6750793-6a46-4ccf-8c76-24ce1cb3a74c";
+// const imgArrow =
+//   "https://www.figma.com/api/mcp/asset/b6750793-6a46-4ccf-8c76-24ce1cb3a74c";
 
 function TemplateSection() {
   return (
     <section className="template-section" data-node-id="3224:490">
       <div className="template-section__visual" data-node-id="3224:491">
-        <img
-          src={imgGroup2085662447}
-          alt=""
-          className="template-shadow-group"
-        />
+        <div className="spic">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="72"
+            height="72"
+            viewBox="0 0 72 72"
+            fill="none"
+          >
+            <g clip-path="url(#clip0_3284_250)">
+              <path
+                d="M50.8224 21.5203L24.725 11.9048C22.3328 11.0234 19.6543 12.2595 18.7729 14.6518L9.1494 40.7709C8.26799 43.1632 9.51214 45.8199 11.9044 46.7013L46.7009 59.5219C49.0931 60.4033 51.7716 59.1672 52.653 56.7749L59.0633 39.3767L50.8224 21.5203ZM13.499 42.3735L23.1224 16.2544L47.045 25.0686L43.0386 35.9425L53.9125 39.9489L48.2954 55.1941L13.499 42.3735Z"
+                fill="white"
+              />
+            </g>
+            <defs>
+              <clipPath id="clip0_3284_250">
+                <rect
+                  width="55.6248"
+                  height="55.6248"
+                  fill="white"
+                  transform="translate(19.2309) rotate(20.2261)"
+                />
+              </clipPath>
+            </defs>
+          </svg>
+        </div>
+
+        <div className="bpic">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="86"
+            height="86"
+            viewBox="0 0 86 86"
+            fill="none"
+          >
+            <g clip-path="url(#clip0_3284_253)">
+              <path
+                d="M48.0963 17.3091L14.2889 26.3678C11.1899 27.1982 9.3337 30.4131 10.1641 33.5122L19.2303 67.3477C20.0607 70.4467 23.2681 72.2747 26.3671 71.4444L71.4436 59.3661C74.5426 58.5358 76.3988 55.3208 75.5684 52.2218L69.5293 29.6835L48.0963 17.3091ZM24.8649 65.838L15.7986 32.0024L46.7888 23.6986L50.5632 37.785L64.6496 34.0106L69.9414 53.7597L24.8649 65.838Z"
+                fill="white"
+              />
+            </g>
+            <defs>
+              <clipPath id="clip0_3284_253">
+                <rect
+                  width="70"
+                  height="70"
+                  fill="white"
+                  transform="translate(0 18.1173) rotate(-15)"
+                />
+              </clipPath>
+            </defs>
+          </svg>
+        </div>
+
+        <div className="template-rings-inner">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="183"
+            height="183"
+            viewBox="0 0 183 183"
+            fill="none"
+          >
+            <path
+              d="M91.4028 0C141.883 0 182.806 40.9225 182.806 91.4028C182.806 141.883 141.883 182.806 91.4028 182.806C40.9225 182.806 0 141.883 0 91.4028C0 40.9225 40.9225 0 91.4028 0Z"
+              fill="white"
+            />
+          </svg>
+        </div>
+        <div className="template-rings-outter">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="286"
+            height="286"
+            viewBox="0 0 286 286"
+            fill="none"
+          >
+            <path
+              d="M142.729 0C221.556 0 285.458 63.902 285.458 142.729C285.458 221.556 221.556 285.458 142.729 285.458C63.902 285.458 0 221.556 0 142.729C0 63.902 63.902 0 142.729 0Z"
+              fill="white"
+              fill-opacity="0.4"
+            />
+          </svg>
+        </div>
 
         <div
           className="template-upload-card template-upload-card--back"
@@ -86,7 +162,7 @@ function TemplateSection() {
         <div className="template-blur-chip template-blur-chip--top-right" />
         <div className="template-blur-chip template-blur-chip--bottom-left" />
 
-        <img src={imgArrow} alt="" className="template-arrow" />
+        {/* <img src={imgArrow} alt="" className="template-arrow" /> */}
       </div>
 
       <div className="template-section__content" data-node-id="3224:564">
