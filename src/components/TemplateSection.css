@@ -288,6 +288,11 @@
   padding: 8px 16.74px;
   position: absolute;
   z-index: 5;
+  cursor: pointer;
+  transform-origin: center;
+  transition:
+    border-color 180ms ease,
+    transform 180ms ease;
 }
 
 .template-pill img {
@@ -321,6 +326,35 @@
   font-size: 16.74px;
   font-weight: 500;
   letter-spacing: -0.5022px;
+  transition: color 180ms ease;
+}
+
+@keyframes template-pill-jitter {
+  0% {
+    transform: translateX(0) scale(1.04);
+  }
+  25% {
+    transform: translateX(-1.2px) scale(1.04);
+  }
+  50% {
+    transform: translateX(1.2px) scale(1.04);
+  }
+  75% {
+    transform: translateX(-0.8px) scale(1.04);
+  }
+  100% {
+    transform: translateX(0) scale(1.04);
+  }
+}
+
+.template-pill:hover {
+  border-color: #c75626;
+  animation: template-pill-jitter 320ms ease-in-out 1;
+  transform: scale(1.04);
+}
+
+.template-pill:hover span:last-child {
+  color: #c75626;
 }
 
 .template-blur-chip {

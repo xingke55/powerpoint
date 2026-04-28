@@ -548,6 +548,9 @@ function WorkStuckSection() {
               >
                 <div className="preview-live-data" data-node-id="3224:1253">
                   <div className="preview-live-data__frame">
+                    <div className="preview-live-data__title">
+                      <span>Charts & Tables</span>
+                    </div>
                     <div
                       className="preview-live-data__chart"
                       data-node-id="3224:1254"

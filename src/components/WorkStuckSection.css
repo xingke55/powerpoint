@@ -439,7 +439,30 @@
   transform-origin: top center;
   width: 413.683px;
 }
-
+.preview-live-data__frame .preview-live-data__title {
+  display: inline-flex;
+  position: absolute;
+  padding: 6.129px 12.257px;
+  justify-content: center;
+  align-items: center;
+  gap: 15.322px;
+  border-radius: 9.193px;
+  background: var(--orange-2, #c75626);
+  left: 48px;
+  top: 76px;
+}
+.preview-live-data__frame span {
+  color: #fff;
+  font-feature-settings:
+    "liga" off,
+    "clig" off;
+  font-family: "Golos Text";
+  font-size: 21.45px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 30.643px; /* 142.857% */
+  letter-spacing: -0.858px;
+}
 .preview-live-data__chart,
 .preview-live-data__selection {
   position: absolute;
