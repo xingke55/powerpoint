@@ -39,21 +39,29 @@ function TemplateSection() {
       const spic = el.querySelector<HTMLElement>(".spic");
       const bpic = el.querySelector<HTMLElement>(".bpic");
       const ringsInner = el.querySelector<HTMLElement>(".template-rings-inner");
-      const ringsOuter = el.querySelector<HTMLElement>(".template-rings-outter");
-      const cardBack = el.querySelector<HTMLElement>(".template-upload-card--back");
+      const ringsOuter = el.querySelector<HTMLElement>(
+        ".template-rings-outter",
+      );
+      const cardBack = el.querySelector<HTMLElement>(
+        ".template-upload-card--back",
+      );
       const cardFront = el.querySelector<HTMLElement>(
         ".template-upload-card:not(.template-upload-card--back)",
       );
-      const pills = Array.from(el.querySelectorAll<HTMLElement>(".template-pill"));
+      const pills = Array.from(
+        el.querySelectorAll<HTMLElement>(".template-pill"),
+      );
 
       if (spic) spic.style.opacity = "0";
       if (bpic) bpic.style.opacity = "0";
 
-      [ringsInner, ringsOuter, cardBack, cardFront, ...pills].forEach((node) => {
-        if (!node) return;
-        node.style.opacity = "1";
-        node.style.transform = "translateY(0px) scale(1)";
-      });
+      [ringsInner, ringsOuter, cardBack, cardFront, ...pills].forEach(
+        (node) => {
+          if (!node) return;
+          node.style.opacity = "1";
+          node.style.transform = "translateY(0px) scale(1)";
+        },
+      );
     };
 
     const play = () => {
@@ -64,8 +72,12 @@ function TemplateSection() {
       const spic = el.querySelector<HTMLElement>(".spic");
       const bpic = el.querySelector<HTMLElement>(".bpic");
       const ringsInner = el.querySelector<HTMLElement>(".template-rings-inner");
-      const ringsOuter = el.querySelector<HTMLElement>(".template-rings-outter");
-      const cardBack = el.querySelector<HTMLElement>(".template-upload-card--back");
+      const ringsOuter = el.querySelector<HTMLElement>(
+        ".template-rings-outter",
+      );
+      const cardBack = el.querySelector<HTMLElement>(
+        ".template-upload-card--back",
+      );
       const cardFront = el.querySelector<HTMLElement>(
         ".template-upload-card:not(.template-upload-card--back)",
       );
@@ -75,19 +87,32 @@ function TemplateSection() {
         ),
       );
 
-      if (!spic || !bpic || !ringsInner || !ringsOuter || !cardBack || !cardFront) {
+      if (
+        !spic ||
+        !bpic ||
+        !ringsInner ||
+        !ringsOuter ||
+        !cardBack ||
+        !cardFront
+      ) {
         // DOM 结构不符合预期时，直接落到终态避免空白
         setFinalState();
         return;
       }
 
       // 初始态：仅 center logo 可见（CSS 也会兜底），这里再强制一次避免闪烁
-      [spic, bpic, ringsInner, ringsOuter, cardBack, cardFront, ...pills].forEach(
-        (node) => {
-          if (!node) return;
-          node.style.opacity = "0";
-        },
-      );
+      [
+        spic,
+        bpic,
+        ringsInner,
+        ringsOuter,
+        cardBack,
+        cardFront,
+        ...pills,
+      ].forEach((node) => {
+        if (!node) return;
+        node.style.opacity = "0";
+      });
 
       // Step 1 初始位置/变换
       spic.style.top = "0px";
@@ -169,7 +194,7 @@ function TemplateSection() {
         cardFront,
         {
           opacity: [0, 1],
-          duration: 1000,
+          duration: 500,
           easing: "easeOutQuad",
         },
         3500,
@@ -177,7 +202,7 @@ function TemplateSection() {
         cardBack,
         {
           opacity: [0, 1],
-          duration: 2000,
+          duration: 1000,
           easing: "easeOutQuad",
         },
         3500,
@@ -191,21 +216,25 @@ function TemplateSection() {
           duration: 600,
           easing: "easeOutQuad",
           complete: () => {
+            // stagger(180)：内环先动、外环晚 180ms；双层交错涟漪
             animate(ringsInner, {
-              scale: [1, 1.06],
-              opacity: [0.35, 0.75],
-              duration: 1800,
-              direction: "alternate",
-              easing: "easeInOutSine",
+              // 波纹扩散：整体向外放大；并逐渐消散到透明
+              scale: [1, 1.14],
+              opacity: [1, 0],
+              duration: 900,
+              easing: "easeOutSine",
+              direction: "normal",
+              endDelay: 200,
               loop: true,
             });
             animate(ringsOuter, {
-              scale: [1, 1.06],
-              opacity: [0.25, 0.55],
-              duration: 2000,
-              delay: 250,
-              direction: "alternate",
-              easing: "easeInOutSine",
+              scale: [1, 1.14],
+              opacity: [1, 0],
+              duration: 900,
+              delay: 180,
+              easing: "easeOutSine",
+              direction: "normal",
+              endDelay: 200,
               loop: true,
             });
           },
