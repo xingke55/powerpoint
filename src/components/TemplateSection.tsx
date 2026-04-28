@@ -71,6 +71,7 @@ function TemplateSection() {
 
       const spic = el.querySelector<HTMLElement>(".spic");
       const bpic = el.querySelector<HTMLElement>(".bpic");
+      const centerLogo = el.querySelector<HTMLElement>(".template-center-logo");
       const ringsInner = el.querySelector<HTMLElement>(".template-rings-inner");
       const ringsOuter = el.querySelector<HTMLElement>(
         ".template-rings-outter",
@@ -90,6 +91,7 @@ function TemplateSection() {
       if (
         !spic ||
         !bpic ||
+        !centerLogo ||
         !ringsInner ||
         !ringsOuter ||
         !cardBack ||
@@ -119,6 +121,19 @@ function TemplateSection() {
       spic.style.transform = "rotate(0deg)";
       bpic.style.top = "100px";
       bpic.style.transform = "rotate(0deg) scale(1)";
+
+      // Step 1 末端位置：对齐到中心 logo 的中心点（用于淡出为 0 时停留的位置）
+      const getTargetTopPx = (node: HTMLElement) => {
+        const containerRect = el.getBoundingClientRect();
+        const logoRect = centerLogo.getBoundingClientRect();
+        const logoCenterY = logoRect.top - containerRect.top + logoRect.height / 2;
+        const nodeRect = node.getBoundingClientRect();
+        const nodeHeight = nodeRect.height || node.offsetHeight;
+        return `${logoCenterY - nodeHeight / 2}px`;
+      };
+
+      const spicTargetTop = getTargetTopPx(spic);
+      const bpicTargetTop = getTargetTopPx(bpic);
 
       // Step 3 pill 初始：缩小 + 下移（弹出效果）
       pills.forEach((pill) => {
@@ -156,7 +171,7 @@ function TemplateSection() {
       t.add(
         spic,
         {
-          top: ["0px", "100px"],
+          top: ["0px", spicTargetTop],
           rotate: ["0deg", "90deg"],
           duration: 1000,
           easing: "easeOutQuad",
@@ -179,7 +194,7 @@ function TemplateSection() {
       t.add(
         bpic,
         {
-          top: ["100px", "224px"],
+          top: ["100px", bpicTargetTop],
           rotate: ["0deg", "90deg"],
           scale: [1, 0.5],
           opacity: [1, 0],
