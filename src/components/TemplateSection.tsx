@@ -1,5 +1,7 @@
 import "./TemplateSection.css";
 import bgkimg from "../assets/pic/image.png";
+import { useEffect, useRef } from "react";
+import { animate, createTimeline } from "animejs";
 
 const imgNote =
   "https://www.figma.com/api/mcp/asset/eb1fa573-154c-46c0-85df-762ddbeeef99";
@@ -21,9 +23,247 @@ const imgLayoutIcon =
 //   "https://www.figma.com/api/mcp/asset/b6750793-6a46-4ccf-8c76-24ce1cb3a74c";
 
 function TemplateSection() {
+  const visualRef = useRef<HTMLDivElement | null>(null);
+  const hasPlayedRef = useRef(false);
+
+  useEffect(() => {
+    const el = visualRef.current;
+    if (!el) return;
+
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+
+    const setFinalState = () => {
+      el.setAttribute("data-anim-state", "final");
+      const spic = el.querySelector<HTMLElement>(".spic");
+      const bpic = el.querySelector<HTMLElement>(".bpic");
+      const ringsInner = el.querySelector<HTMLElement>(".template-rings-inner");
+      const ringsOuter = el.querySelector<HTMLElement>(".template-rings-outter");
+      const cardBack = el.querySelector<HTMLElement>(".template-upload-card--back");
+      const cardFront = el.querySelector<HTMLElement>(
+        ".template-upload-card:not(.template-upload-card--back)",
+      );
+      const pills = Array.from(el.querySelectorAll<HTMLElement>(".template-pill"));
+
+      if (spic) spic.style.opacity = "0";
+      if (bpic) bpic.style.opacity = "0";
+
+      [ringsInner, ringsOuter, cardBack, cardFront, ...pills].forEach((node) => {
+        if (!node) return;
+        node.style.opacity = "1";
+        node.style.transform = "translateY(0px) scale(1)";
+      });
+    };
+
+    const play = () => {
+      if (hasPlayedRef.current) return;
+      hasPlayedRef.current = true;
+      el.setAttribute("data-anim-state", "running");
+
+      const spic = el.querySelector<HTMLElement>(".spic");
+      const bpic = el.querySelector<HTMLElement>(".bpic");
+      const ringsInner = el.querySelector<HTMLElement>(".template-rings-inner");
+      const ringsOuter = el.querySelector<HTMLElement>(".template-rings-outter");
+      const cardBack = el.querySelector<HTMLElement>(".template-upload-card--back");
+      const cardFront = el.querySelector<HTMLElement>(
+        ".template-upload-card:not(.template-upload-card--back)",
+      );
+      const pills = Array.from(
+        el.querySelectorAll<HTMLElement>(
+          ".template-pill--style, .template-pill--color, .template-pill--font, .template-pill--layout",
+        ),
+      );
+
+      if (!spic || !bpic || !ringsInner || !ringsOuter || !cardBack || !cardFront) {
+        // DOM 结构不符合预期时，直接落到终态避免空白
+        setFinalState();
+        return;
+      }
+
+      // 初始态：仅 center logo 可见（CSS 也会兜底），这里再强制一次避免闪烁
+      [spic, bpic, ringsInner, ringsOuter, cardBack, cardFront, ...pills].forEach(
+        (node) => {
+          if (!node) return;
+          node.style.opacity = "0";
+        },
+      );
+
+      // Step 1 初始位置/变换
+      spic.style.top = "0px";
+      spic.style.transform = "rotate(0deg)";
+      bpic.style.top = "100px";
+      bpic.style.transform = "rotate(0deg) scale(1)";
+
+      // Step 3 pill 初始：缩小 + 下移（弹出效果）
+      pills.forEach((pill) => {
+        pill.style.transform = "translateY(10px) scale(0.85)";
+      });
+
+      // Step 2 rings 初始（会在 Step2 起点启动循环）
+      ringsInner.style.opacity = "0";
+      ringsOuter.style.opacity = "0";
+      ringsInner.style.transform = "translate(-50%, -50%) scale(1)";
+      ringsOuter.style.transform = "translate(-50%, -50%) scale(1)";
+
+      const t = createTimeline({ autoplay: true });
+
+      // Step 1：spic/bpic 同时淡入（0-0.5s）
+      t.add(
+        spic,
+        {
+          opacity: [0, 1],
+          duration: 500,
+          easing: "linear",
+        },
+        0,
+      ).add(
+        bpic,
+        {
+          opacity: [0, 1],
+          duration: 500,
+          easing: "linear",
+        },
+        0,
+      );
+
+      // Step 1：spic 下落旋转（0.5-1.5s）
+      t.add(
+        spic,
+        {
+          top: ["0px", "100px"],
+          rotate: ["0deg", "90deg"],
+          duration: 1000,
+          easing: "easeOutQuad",
+        },
+        500,
+      );
+
+      // Step 1：spic 淡出（1.5-3.5s）
+      t.add(
+        spic,
+        {
+          opacity: [1, 0],
+          duration: 2000,
+          easing: "easeOutQuad",
+        },
+        1500,
+      );
+
+      // Step 1：bpic 降落 + 旋转 + 缩小 + 同步淡出（0.5-2.0s）
+      t.add(
+        bpic,
+        {
+          top: ["100px", "224px"],
+          rotate: ["0deg", "90deg"],
+          scale: [1, 0.5],
+          opacity: [1, 0],
+          duration: 1500,
+          easing: "easeOutQuad",
+        },
+        500,
+      );
+
+      // Step 2：rings 波纹循环 + upload cards 淡入（从 3.5s 开始）
+      t.add(
+        cardFront,
+        {
+          opacity: [0, 1],
+          duration: 1000,
+          easing: "easeOutQuad",
+        },
+        3500,
+      ).add(
+        cardBack,
+        {
+          opacity: [0, 1],
+          duration: 2000,
+          easing: "easeOutQuad",
+        },
+        3500,
+      );
+
+      // rings 循环独立启动（不放进 timeline，避免 loop 卡住 timeline）
+      t.add(
+        [ringsInner, ringsOuter],
+        {
+          opacity: [0, 1],
+          duration: 600,
+          easing: "easeOutQuad",
+          complete: () => {
+            animate(ringsInner, {
+              scale: [1, 1.06],
+              opacity: [0.35, 0.75],
+              duration: 1800,
+              direction: "alternate",
+              easing: "easeInOutSine",
+              loop: true,
+            });
+            animate(ringsOuter, {
+              scale: [1, 1.06],
+              opacity: [0.25, 0.55],
+              duration: 2000,
+              delay: 250,
+              direction: "alternate",
+              easing: "easeInOutSine",
+              loop: true,
+            });
+          },
+        },
+        3500,
+      );
+
+      // Step 3：等待 Step2 卡片完全显示（3.5s + 2.0s = 5.5s）后，pill 依次弹出
+      const pillStart = 5500;
+      const pillStagger = 150;
+      pills.forEach((pill, idx) => {
+        t.add(
+          pill,
+          {
+            opacity: [0, 1],
+            scale: [0.85, 1],
+            translateY: [10, 0],
+            duration: 450,
+            easing: "easeOutBack",
+          },
+          pillStart + idx * pillStagger,
+        );
+      });
+
+      t.then(() => {
+        el.setAttribute("data-anim-state", "final");
+      });
+    };
+
+    if (prefersReducedMotion) {
+      setFinalState();
+      return;
+    }
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        if (entry.isIntersecting) {
+          play();
+          io.disconnect();
+        }
+      },
+      { threshold: 0.45 },
+    );
+
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   return (
     <section className="template-section" data-node-id="3224:490">
-      <div className="template-section__visual" data-node-id="3224:491">
+      <div
+        className="template-section__visual"
+        data-node-id="3224:491"
+        data-anim-state="init"
+        ref={visualRef}
+      >
         <div className="spic">
           <svg
             xmlns="http://www.w3.org/2000/svg"

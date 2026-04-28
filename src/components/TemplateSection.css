@@ -17,6 +17,26 @@
   align-items: center;
   width: 653px;
 }
+
+/* 动画初始化：仅显示中心 logo，避免 JS 介入前闪烁 */
+.template-section__visual[data-anim-state="init"] .spic,
+.template-section__visual[data-anim-state="init"] .bpic,
+.template-section__visual[data-anim-state="init"] .template-rings-inner,
+.template-section__visual[data-anim-state="init"] .template-rings-outter,
+.template-section__visual[data-anim-state="init"] .template-upload-card,
+.template-section__visual[data-anim-state="init"] .template-pill {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.template-section__visual .spic,
+.template-section__visual .bpic,
+.template-section__visual .template-rings-inner,
+.template-section__visual .template-rings-outter,
+.template-section__visual .template-upload-card,
+.template-section__visual .template-pill {
+  will-change: transform, opacity, top;
+}
 .template-section__visual .spic {
   position: absolute;
   display: flex;
