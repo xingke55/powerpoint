@@ -1,6 +1,4 @@
 import "./ShowcaseCollage2.css";
-
-import imgArrowForward from "../assets/pic/arrow-forward.png";
 import imgBusinessPlan from "../assets/pic/20260413133247-1.png";
 import imgQ4Review from "../assets/pic/chatgpt-image-20251229194805-1.png";
 import imgEnterprisePlan from "../assets/pic/giorgio-trovato-cw-egnalfxc-unsplash-1.png";
