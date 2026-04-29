@@ -4,6 +4,7 @@ import "./WorkStuckSection.css";
 type PreviewKey = "default" | "freeform" | "element" | "liveData";
 import retangleImage from "../assets/pic/retan_image.png";
 import rightImage from "../assets/pic/right-image.png";
+
 const panoramaIcon =
   "https://www.figma.com/api/mcp/asset/e976473b-2833-45f3-92a6-82f2b71763f4";
 
