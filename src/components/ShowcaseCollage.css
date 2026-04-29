@@ -1,7 +1,9 @@
 .showcase {
   background: #fafafa;
+  box-sizing: border-box;
   position: relative;
   height: 685px;
+  overflow: hidden;
   padding: 80px 64px;
 }
 

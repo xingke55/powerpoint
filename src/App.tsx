@@ -10,12 +10,14 @@ import "./App.css";
 function App() {
   return (
     <main className="app-sections">
-      <ShowcaseCollage />
-      <WorkStuckSection />
-      <TemplateSection />
-      <RefreshSlidesSection />
-      <PromptEditSection />
-      <PowerpointSection />
+      <div className="showcase-pin-scene">
+        <ShowcaseCollage />
+        <WorkStuckSection />
+        <TemplateSection />
+        <RefreshSlidesSection />
+        <PromptEditSection />
+        <PowerpointSection />
+      </div>
     </main>
   );
 }
