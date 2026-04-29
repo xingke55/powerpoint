@@ -1,10 +1,7 @@
 .showcase {
-  align-items: center;
   background: #fafafa;
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
-  justify-content: center;
+  position: relative;
+  height: 685px;
   padding: 80px 64px;
 }
 
@@ -131,25 +128,27 @@
 
 .card--bottom {
   height: 180px;
-  left: 157px;
-  top: 172px;
+  left: 50%;
+  top: 382px;
   width: 320px;
+  transform: translate(-50%, 0px);
 }
 
 .card--left-lower {
   height: 166.32px;
-  left: 30px;
-  top: 122px;
-  transform: rotate(-21.39deg);
+  left: 527px;
+  top: 346px;
+
   width: 295.68px;
+  transform: translate(-50%, 0px) rotate(-21.39deg);
   z-index: 1;
 }
 
 .card--right-lower {
   height: 185.22px;
-  left: 344px;
-  top: 136px;
-  transform: rotate(7.27deg);
+  left: 880px;
+  top: 346px;
+  transform: translate(-50%, 0px) rotate(7.27deg);
   width: 329.28px;
   z-index: 1;
 }
@@ -183,10 +182,10 @@
 .card--left-upper {
   border-radius: 13.44px;
   height: 189px;
-  left: 50px;
+  left: 620px;
   padding: 8.4px;
-  top: 0;
-  transform: rotate(-15deg);
+  top: 210px;
+  transform: translate(-50%, 0px) rotate(-15deg);
   width: 336px;
   z-index: 2;
 }
@@ -287,9 +286,9 @@
 
 .card--right-upper {
   height: 189px;
-  left: 302px;
-  top: 21px;
-  transform: rotate(10.38deg);
+  left: 828px;
+  top: 210px;
+  transform: translate(-50%, 0px) rotate(10.38deg);
   width: 336px;
   z-index: 2;
 }
@@ -316,10 +315,11 @@
 
 .card--center {
   height: 180px;
-  left: 189px;
+  left: 50%;
   padding: 8px;
-  top: 90px;
+  top: 300px;
   width: 320px;
+  transform: translate(-50%, 0px);
   z-index: 3;
 }
 
@@ -418,15 +418,20 @@
       rgba(113, 113, 113, 0.2) 0%,
       rgba(113, 113, 113, 0) 100%
     ),
-    linear-gradient(180deg, rgba(240, 240, 240, 0.5) 0%, rgba(240, 240, 240, 0) 100%);
+    linear-gradient(
+      180deg,
+      rgba(240, 240, 240, 0.5) 0%,
+      rgba(240, 240, 240, 0) 100%
+    );
   border: 2.28px solid #ffffff;
   border-radius: 19.645px;
   box-shadow: 0 6.841px 6.841px rgba(0, 0, 0, 0.1);
   height: 179px;
-  left: 120px;
+  left: 50%;
   overflow: hidden;
   position: absolute;
-  top: 211px;
+  transform: translate(-50%, 0px);
+  top: 420px;
   width: 476px;
   z-index: 4;
 }
