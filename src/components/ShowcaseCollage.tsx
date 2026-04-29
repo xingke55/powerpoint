@@ -21,106 +21,119 @@ function ShowcaseCollage() {
 
     if (!showcaseEl) return;
 
-    const pinSceneEl = showcaseEl.closest<HTMLElement>(".showcase-pin-scene");
-    const headerEl = showcaseEl.querySelector<HTMLElement>(".showcase__header");
-    const glassCtaEl = showcaseEl.querySelector<HTMLElement>(".glass-cta");
+    const mm = gsap.matchMedia();
 
-    const cardBottomEl = showcaseEl.querySelector<HTMLElement>(".card--bottom");
-    const cardLeftLowerEl =
-      showcaseEl.querySelector<HTMLElement>(".card--left-lower");
-    const cardRightLowerEl =
-      showcaseEl.querySelector<HTMLElement>(".card--right-lower");
-    const cardLeftUpperEl =
-      showcaseEl.querySelector<HTMLElement>(".card--left-upper");
-    const cardRightUpperEl =
-      showcaseEl.querySelector<HTMLElement>(".card--right-upper");
-    const cardCenterEl = showcaseEl.querySelector<HTMLElement>(".card--center");
-    const glassCtaIconEl =
-      showcaseEl.querySelector<HTMLElement>(".glass-cta__icon");
-    if (
-      !headerEl ||
-      !glassCtaEl ||
-      !cardBottomEl ||
-      !cardLeftLowerEl ||
-      !cardRightLowerEl ||
-      !cardLeftUpperEl ||
-      !cardRightUpperEl ||
-      !cardCenterEl ||
-      !glassCtaIconEl
-    ) {
-      return;
-    }
-    gsap.set(headerEl, { opacity: 1, y: 0 });
-    gsap.set(glassCtaIconEl, { rotate: 0 });
-    // folded -> expanded (size.md)
-    const tl = gsap.timeline({
-      defaults: { ease: "none" },
-      scrollTrigger: {
-        trigger: showcaseEl,
-        start: "top top",
-        end: "+=1200",
-        pin: pinSceneEl ?? showcaseEl,
-        pinSpacing: true,
-        scrub: true,
-        invalidateOnRefresh: true,
-      },
+    mm.add("(min-width: 769px)", () => {
+      const pinSceneEl = showcaseEl.closest<HTMLElement>(".showcase-pin-scene");
+      const headerEl =
+        showcaseEl.querySelector<HTMLElement>(".showcase__header");
+      const glassCtaEl = showcaseEl.querySelector<HTMLElement>(".glass-cta");
+
+      const cardBottomEl =
+        showcaseEl.querySelector<HTMLElement>(".card--bottom");
+      const cardLeftLowerEl =
+        showcaseEl.querySelector<HTMLElement>(".card--left-lower");
+      const cardRightLowerEl =
+        showcaseEl.querySelector<HTMLElement>(".card--right-lower");
+      const cardLeftUpperEl =
+        showcaseEl.querySelector<HTMLElement>(".card--left-upper");
+      const cardRightUpperEl =
+        showcaseEl.querySelector<HTMLElement>(".card--right-upper");
+      const cardCenterEl =
+        showcaseEl.querySelector<HTMLElement>(".card--center");
+      const glassCtaIconEl =
+        showcaseEl.querySelector<HTMLElement>(".glass-cta__icon");
+
+      if (
+        !headerEl ||
+        !glassCtaEl ||
+        !cardBottomEl ||
+        !cardLeftLowerEl ||
+        !cardRightLowerEl ||
+        !cardLeftUpperEl ||
+        !cardRightUpperEl ||
+        !cardCenterEl ||
+        !glassCtaIconEl
+      ) {
+        return;
+      }
+
+      gsap.set(headerEl, { opacity: 1, y: 0 });
+      gsap.set(glassCtaIconEl, { rotate: 0 });
+
+      // folded -> expanded (size.md)
+      const tl = gsap.timeline({
+        defaults: { ease: "none" },
+        scrollTrigger: {
+          trigger: showcaseEl,
+          start: "top top",
+          end: "+=1200",
+          pin: pinSceneEl ?? showcaseEl,
+          pinSpacing: true,
+          scrub: true,
+          invalidateOnRefresh: true,
+        },
+      });
+
+      // Phase A: header fade out + move up
+      tl.to(headerEl, { opacity: 0, y: -120, duration: 0.25 }, 0);
+
+      // Phase B: cards + glass-cta expand
+      // Explicitly set each card's final left/top/rotation for deterministic layout.
+      tl.to(
+        cardBottomEl,
+        { left: 560, top: 382, rotation: 0, duration: 0.75 },
+        0.25,
+      )
+        .to(
+          cardLeftLowerEl,
+          { left: 80, top: 382, rotation: 0, duration: 0.75 },
+          0.25,
+        )
+        .to(
+          cardRightLowerEl,
+          { left: 1040, top: 382, rotation: 0, duration: 0.75 },
+          0.25,
+        )
+        .to(
+          cardLeftUpperEl,
+          { left: 80, top: 100, rotation: 0, duration: 0.75 },
+          0.25,
+        )
+        .to(
+          cardRightUpperEl,
+          { left: 1040, top: 100, rotation: 0, duration: 0.75 },
+          0.25,
+        )
+        .to(
+          cardCenterEl,
+          { left: 560, top: 100, rotation: 0, duration: 0.75 },
+          0.25,
+        )
+        .to(glassCtaIconEl, { rotate: 45, duration: 0.75 }, 0.25);
+
+      tl.to(
+        glassCtaEl,
+        {
+          top: 582,
+          width: 1040,
+          height: 99,
+          duration: 0.75,
+        },
+        0.25,
+      );
+
+      // Ensure GSAP computes fresh positions after we pin.
+      ScrollTrigger.refresh();
+
+      return () => {
+        tl.scrollTrigger?.kill();
+        tl.kill();
+      };
     });
 
-    // Phase A: header fade out + move up
-    tl.to(headerEl, { opacity: 0, y: -120, duration: 0.25 }, 0);
-
-    // Phase B: cards + glass-cta expand
-    // Explicitly set each card's final left/top/rotation for deterministic layout.
-    tl.to(
-      cardBottomEl,
-      { left: 560, top: 382, rotation: 0, duration: 0.75 },
-      0.25,
-    )
-      .to(
-        cardLeftLowerEl,
-        { left: 80, top: 382, rotation: 0, duration: 0.75 },
-        0.25,
-      )
-      .to(
-        cardRightLowerEl,
-        { left: 1040, top: 382, rotation: 0, duration: 0.75 },
-        0.25,
-      )
-      .to(
-        cardLeftUpperEl,
-        { left: 80, top: 100, rotation: 0, duration: 0.75 },
-        0.25,
-      )
-      .to(
-        cardRightUpperEl,
-        { left: 1040, top: 100, rotation: 0, duration: 0.75 },
-        0.25,
-      )
-      .to(
-        cardCenterEl,
-        { left: 560, top: 100, rotation: 0, duration: 0.75 },
-        0.25,
-      )
-      .to(glassCtaIconEl, { rotate: 45, duration: 0.75 }, 0.25);
-
-    tl.to(
-      glassCtaEl,
-      {
-        top: 582,
-        width: 1040,
-        height: 99,
-        duration: 0.75,
-      },
-      0.25,
-    );
-
-    // Ensure GSAP computes fresh positions after we pin.
-    ScrollTrigger.refresh();
-
-    const st = tl.scrollTrigger;
     return () => {
-      st?.kill();
-      tl.kill();
+      mm.revert();
     };
   }, []);
 
