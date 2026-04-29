@@ -10,10 +10,6 @@ const imgUnion =
   "https://www.figma.com/api/mcp/asset/a62b63de-c988-4e38-beee-006e84148bff";
 const imgGenerateSpark =
   "https://www.figma.com/api/mcp/asset/2cf5c738-1b03-46b0-94ff-7b3ae8871ff2";
-const imgFrameLeft =
-  "https://www.figma.com/api/mcp/asset/9d95b110-c14e-4034-bc42-b201e9f5f338";
-const imgFrameRight =
-  "https://www.figma.com/api/mcp/asset/6e899cf1-0153-43aa-8f5c-7c82e19b36e5";
 
 function PromptEditSection() {
   return (
