@@ -297,7 +297,7 @@
 
   .prompt-edit__card {
     height: auto;
-    min-height: 600px;
+    min-height: 720px;
   }
 
   .prompt-edit__left {
@@ -309,22 +309,49 @@
   .prompt-bubble--dark {
     left: auto;
     right: 24px;
-    top: 300px;
+    top: 410px;
   }
 
   .prompt-bubble--white {
     left: auto;
     right: 24px;
-    top: 170px;
+    top: 280px;
   }
 
-  .prompt-bubble--ghost,
-  .prompt-bubble--ghost-2,
-  .prompt-bubble--ghost-3,
-  .prompt-bubble--voice,
-  .prompt-tail,
+  .prompt-bubble--ghost {
+    left: clamp(24px, 8vw, 96px);
+    top: 352px;
+    width: min(260px, 42vw);
+  }
+
+  .prompt-bubble--ghost-2 {
+    left: auto;
+    right: -96px;
+    top: 560px;
+  }
+
+  .prompt-bubble--ghost-3 {
+    left: auto;
+    right: -84px;
+    top: 208px;
+  }
+
+  .prompt-bubble--voice {
+    left: auto;
+    right: 64px;
+    top: 540px;
+  }
+
+  .prompt-tail--left {
+    left: auto;
+    right: 416px;
+    top: 492px;
+  }
+
   .prompt-edit__generate {
-    display: none;
+    left: auto;
+    right: 64px;
+    top: 650px;
   }
 }
 
@@ -345,7 +372,7 @@
   }
 
   .prompt-edit__card {
-    min-height: 520px;
+    min-height: 730px;
   }
 
   .prompt-bubble--white,
@@ -359,6 +386,7 @@
     gap: 12px;
     height: auto;
     padding: 16px;
+    top: 276px;
   }
 
   .prompt-bubble--white p,
@@ -369,6 +397,62 @@
   .prompt-bubble--dark {
     height: auto;
     padding: 16px;
-    top: 320px;
+    top: 408px;
+  }
+
+  .prompt-bubble--ghost {
+    height: 88px;
+    left: -56px;
+    top: 352px;
+    width: 220px;
+  }
+
+  .prompt-bubble--ghost-2 {
+    left: auto;
+    right: -96px;
+    top: 552px;
+    width: 220px;
+  }
+
+  .prompt-bubble--ghost-3 {
+    height: 88px;
+    left: auto;
+    right: -104px;
+    top: 260px;
+    width: 220px;
+  }
+
+  .prompt-bubble--voice {
+    gap: 12px;
+    left: 16px;
+    padding: 16px;
+    right: 16px;
+    top: 532px;
+    width: auto;
+  }
+
+  .prompt-voice-lines {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+  }
+
+  .prompt-tail--left {
+    left: auto;
+    right: 48px;
+    top: 490px;
+  }
+
+  .prompt-edit__generate {
+    left: auto;
+    right: 16px;
+    top: 644px;
+  }
+
+  .prompt-edit__generate button {
+    font-size: 18px;
+    height: 44px;
+    line-height: 24px;
+    padding: 0 18px;
   }
 }
