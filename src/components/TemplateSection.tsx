@@ -309,16 +309,32 @@ function TemplateSection() {
       return;
     }
 
+    const isFullyInViewport = (entry: IntersectionObserverEntry) => {
+      const { top, right, bottom, left } = entry.boundingClientRect;
+      const viewportWidth =
+        window.innerWidth || document.documentElement.clientWidth;
+      const viewportHeight =
+        window.innerHeight || document.documentElement.clientHeight;
+
+      return (
+        entry.isIntersecting &&
+        top >= 0 &&
+        left >= 0 &&
+        right <= viewportWidth &&
+        bottom <= viewportHeight
+      );
+    };
+
     const io = new IntersectionObserver(
       (entries) => {
         const entry = entries[0];
         if (!entry) return;
-        if (entry.isIntersecting) {
+        if (isFullyInViewport(entry)) {
           play();
           io.disconnect();
         }
       },
-      { threshold: 0.45 },
+      { threshold: 1 },
     );
 
     io.observe(el);
