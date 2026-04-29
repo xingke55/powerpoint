@@ -60,6 +60,8 @@
   overflow: hidden;
   padding: 8px;
   position: absolute;
+  width: 320px !important;
+  height: 180px !important;
 }
 
 .card > img {
@@ -128,27 +130,26 @@
 
 .card--bottom {
   height: 180px;
-  left: 50%;
+  left: 560px;
   top: 382px;
   width: 320px;
-  transform: translate(-50%, 0px);
 }
 
 .card--left-lower {
   height: 166.32px;
-  left: 527px;
+  left: 367px;
   top: 346px;
 
   width: 295.68px;
-  transform: translate(-50%, 0px) rotate(-21.39deg);
+  transform: rotate(-21.39deg);
   z-index: 1;
 }
 
 .card--right-lower {
   height: 185.22px;
-  left: 880px;
+  left: 720px;
   top: 346px;
-  transform: translate(-50%, 0px) rotate(7.27deg);
+  transform: rotate(7.27deg);
   width: 329.28px;
   z-index: 1;
 }
@@ -182,10 +183,10 @@
 .card--left-upper {
   border-radius: 13.44px;
   height: 189px;
-  left: 620px;
+  left: 460px;
   padding: 8.4px;
   top: 210px;
-  transform: translate(-50%, 0px) rotate(-15deg);
+  transform: rotate(-15deg);
   width: 336px;
   z-index: 2;
 }
@@ -286,9 +287,9 @@
 
 .card--right-upper {
   height: 189px;
-  left: 828px;
+  left: 668px;
   top: 210px;
-  transform: translate(-50%, 0px) rotate(10.38deg);
+  transform: rotate(10.38deg);
   width: 336px;
   z-index: 2;
 }
@@ -315,11 +316,10 @@
 
 .card--center {
   height: 180px;
-  left: 50%;
+  left: 560px;
   padding: 8px;
   top: 300px;
   width: 320px;
-  transform: translate(-50%, 0px);
   z-index: 3;
 }
 
