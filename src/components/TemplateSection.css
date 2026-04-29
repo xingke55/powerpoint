@@ -551,8 +551,8 @@
 
   .template-center-logo {
     left: 50%;
-    top: 235px;
-    transform: translateX(-50%);
+    top: 50%;
+    transform: translate(-50%, -50%);
   }
 
   .template-section__body ul {
