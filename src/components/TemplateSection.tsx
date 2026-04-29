@@ -1,7 +1,7 @@
 import "./TemplateSection.css";
 import bgkimg from "../assets/pic/image.png";
 import { useEffect, useRef } from "react";
-import { createTimeline } from "animejs";
+import { animate, createTimeline } from "animejs";
 
 const imgNote =
   "https://www.figma.com/api/mcp/asset/eb1fa573-154c-46c0-85df-762ddbeeef99";
@@ -36,7 +36,6 @@ function TemplateSection() {
 
     const setFinalState = () => {
       el.setAttribute("data-anim-state", "final");
-      el.removeAttribute("data-rings-active");
       const spic = el.querySelector<HTMLElement>(".spic");
       const bpic = el.querySelector<HTMLElement>(".bpic");
       const ringsInner = el.querySelector<HTMLElement>(".template-rings-inner");
@@ -76,7 +75,6 @@ function TemplateSection() {
       if (hasPlayedRef.current) return;
       hasPlayedRef.current = true;
       el.setAttribute("data-anim-state", "running");
-      el.removeAttribute("data-rings-active");
 
       const spic = el.querySelector<HTMLElement>(".spic");
       const bpic = el.querySelector<HTMLElement>(".bpic");
@@ -169,7 +167,7 @@ function TemplateSection() {
       t.add(
         spic,
         {
-          opacity: [0, 1],
+          opacity: 1,
           duration: 500,
           easing: "linear",
         },
@@ -229,7 +227,7 @@ function TemplateSection() {
           duration: 500,
           easing: "easeOutQuad",
         },
-        3500,
+        2000,
       ).add(
         cardBack,
         {
@@ -237,26 +235,55 @@ function TemplateSection() {
           duration: 1000,
           easing: "easeOutQuad",
         },
-        3500,
+        2000,
       );
 
-      // rings 循环独立启动（不放进 timeline，避免 loop 卡住 timeline）
+      // Start the ring pulse at the same moment as the upload cards.
       t.add(
         [ringsInner, ringsOuter, ringsOuter2],
         {
           opacity: [0, 1],
-          duration: 600,
-          easing: "easeOutQuad",
+          duration: 1,
+          easing: "linear",
           complete: () => {
-            el.setAttribute("data-rings-active", "true");
+            [
+              { node: ringsInner, delay: 0 },
+              { node: ringsOuter, delay: 1000 },
+              { node: ringsOuter2, delay: 2000 },
+            ].forEach(({ node, delay }) => {
+              window.setTimeout(() => {
+                animate(node, {
+                  transform: [
+                    "translate(-50%, -50%) scale(0.5)",
+                    "translate(-50%, -50%) scale(3.5)",
+                  ],
+                  opacity: [1, 0],
+                  duration: 3000,
+                  easing: "easeOutQuad",
+                  loop: true,
+                });
+              }, delay);
+            });
           },
         },
-        3500,
+        2000,
       );
 
-      // Step 3：等待 Step2 卡片完全显示（3.5s + 2.0s = 5.5s）后，pill 依次弹出
-      const pillStart = 5500;
+      // Step 3：等待 Step2 卡片显示后，pill 依次弹出
+      const pillStart = 4000;
       const pillStagger = 150;
+      const startPillFloat = () => {
+        pills.forEach((pill, idx) => {
+          animate(pill, {
+            translateY: [0, -5, 0],
+            duration: 2400,
+            delay: idx * 120,
+            easing: "easeInOutSine",
+            loop: true,
+          });
+        });
+      };
+
       pills.forEach((pill, idx) => {
         t.add(
           pill,
@@ -266,6 +293,7 @@ function TemplateSection() {
             translateY: [10, 0],
             duration: 450,
             easing: "easeOutBack",
+            ...(idx === pills.length - 1 ? { complete: startPillFloat } : {}),
           },
           pillStart + idx * pillStagger,
         );

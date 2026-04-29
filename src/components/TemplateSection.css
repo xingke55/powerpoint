@@ -88,45 +88,6 @@
   z-index: 1;
 }
 
-.template-section__visual[data-rings-active="true"] .template-rings-inner,
-.template-section__visual[data-rings-active="true"] .template-rings-outter,
-.template-section__visual[data-rings-active="true"] .template-rings-outter2 {
-  animation: pulseRingInner 3s ease-out infinite;
-  transform-origin: center;
-}
-
-.template-section__visual[data-rings-active="true"] .template-rings-inner {
-  animation-delay: 0s;
-}
-
-.template-section__visual[data-rings-active="true"] .template-rings-outter {
-  animation-delay: 1s;
-}
-
-.template-section__visual[data-rings-active="true"] .template-rings-outter2 {
-  animation-delay: 2s;
-}
-
-@keyframes pulseRingInner {
-  0% {
-    transform: translate(-50%, -50%) scale(0.5);
-    opacity: 1;
-  }
-
-  100% {
-    transform: translate(-50%, -50%) scale(3.5);
-    opacity: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .template-section__visual[data-rings-active="true"] .template-rings-inner,
-  .template-section__visual[data-rings-active="true"] .template-rings-outter,
-  .template-section__visual[data-rings-active="true"] .template-rings-outter2 {
-    animation: none;
-  }
-}
-
 .template-shadow-group {
   height: 389.516px;
   left: 126.98px;
