@@ -23,6 +23,7 @@
 .template-section__visual[data-anim-state="init"] .bpic,
 .template-section__visual[data-anim-state="init"] .template-rings-inner,
 .template-section__visual[data-anim-state="init"] .template-rings-outter,
+.template-section__visual[data-anim-state="init"] .template-rings-outter2,
 .template-section__visual[data-anim-state="init"] .template-upload-card,
 .template-section__visual[data-anim-state="init"] .template-pill {
   opacity: 0;
@@ -33,6 +34,7 @@
 .template-section__visual .bpic,
 .template-section__visual .template-rings-inner,
 .template-section__visual .template-rings-outter,
+.template-section__visual .template-rings-outter2,
 .template-section__visual .template-upload-card,
 .template-section__visual .template-pill {
   will-change: transform, opacity, top;
@@ -73,12 +75,56 @@
   transform: translate(-50%, -50%);
   z-index: 1;
 }
-.template-section__visual .template-rings-outter {
+.template-section__visual .template-rings-outter,
+.template-section__visual .template-rings-outter2 {
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
   z-index: 2;
+}
+
+.template-section__visual .template-rings-outter2 {
+  z-index: 1;
+}
+
+.template-section__visual[data-rings-active="true"] .template-rings-inner,
+.template-section__visual[data-rings-active="true"] .template-rings-outter,
+.template-section__visual[data-rings-active="true"] .template-rings-outter2 {
+  animation: pulseRingInner 3s ease-out infinite;
+  transform-origin: center;
+}
+
+.template-section__visual[data-rings-active="true"] .template-rings-inner {
+  animation-delay: 0s;
+}
+
+.template-section__visual[data-rings-active="true"] .template-rings-outter {
+  animation-delay: 1s;
+}
+
+.template-section__visual[data-rings-active="true"] .template-rings-outter2 {
+  animation-delay: 2s;
+}
+
+@keyframes pulseRingInner {
+  0% {
+    transform: translate(-50%, -50%) scale(0.5);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scale(3.5);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .template-section__visual[data-rings-active="true"] .template-rings-inner,
+  .template-section__visual[data-rings-active="true"] .template-rings-outter,
+  .template-section__visual[data-rings-active="true"] .template-rings-outter2 {
+    animation: none;
+  }
 }
 
 .template-shadow-group {

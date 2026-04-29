@@ -1,7 +1,7 @@
 import "./TemplateSection.css";
 import bgkimg from "../assets/pic/image.png";
 import { useEffect, useRef } from "react";
-import { animate, createTimeline } from "animejs";
+import { createTimeline } from "animejs";
 
 const imgNote =
   "https://www.figma.com/api/mcp/asset/eb1fa573-154c-46c0-85df-762ddbeeef99";
@@ -36,11 +36,15 @@ function TemplateSection() {
 
     const setFinalState = () => {
       el.setAttribute("data-anim-state", "final");
+      el.removeAttribute("data-rings-active");
       const spic = el.querySelector<HTMLElement>(".spic");
       const bpic = el.querySelector<HTMLElement>(".bpic");
       const ringsInner = el.querySelector<HTMLElement>(".template-rings-inner");
       const ringsOuter = el.querySelector<HTMLElement>(
         ".template-rings-outter",
+      );
+      const ringsOuter2 = el.querySelector<HTMLElement>(
+        ".template-rings-outter2",
       );
       const cardBack = el.querySelector<HTMLElement>(
         ".template-upload-card--back",
@@ -55,19 +59,24 @@ function TemplateSection() {
       if (spic) spic.style.opacity = "0";
       if (bpic) bpic.style.opacity = "0";
 
-      [ringsInner, ringsOuter, cardBack, cardFront, ...pills].forEach(
-        (node) => {
-          if (!node) return;
-          node.style.opacity = "1";
-          node.style.transform = "translateY(0px) scale(1)";
-        },
-      );
+      [ringsInner, ringsOuter, ringsOuter2].forEach((node) => {
+        if (!node) return;
+        node.style.opacity = "1";
+        node.style.transform = "translate(-50%, -50%) scale(1)";
+      });
+
+      [cardBack, cardFront, ...pills].forEach((node) => {
+        if (!node) return;
+        node.style.opacity = "1";
+        node.style.transform = "translateY(0px) scale(1)";
+      });
     };
 
     const play = () => {
       if (hasPlayedRef.current) return;
       hasPlayedRef.current = true;
       el.setAttribute("data-anim-state", "running");
+      el.removeAttribute("data-rings-active");
 
       const spic = el.querySelector<HTMLElement>(".spic");
       const bpic = el.querySelector<HTMLElement>(".bpic");
@@ -75,6 +84,9 @@ function TemplateSection() {
       const ringsInner = el.querySelector<HTMLElement>(".template-rings-inner");
       const ringsOuter = el.querySelector<HTMLElement>(
         ".template-rings-outter",
+      );
+      const ringsOuter2 = el.querySelector<HTMLElement>(
+        ".template-rings-outter2",
       );
       const cardBack = el.querySelector<HTMLElement>(
         ".template-upload-card--back",
@@ -94,6 +106,7 @@ function TemplateSection() {
         !centerLogo ||
         !ringsInner ||
         !ringsOuter ||
+        !ringsOuter2 ||
         !cardBack ||
         !cardFront
       ) {
@@ -108,6 +121,7 @@ function TemplateSection() {
         bpic,
         ringsInner,
         ringsOuter,
+        ringsOuter2,
         cardBack,
         cardFront,
         ...pills,
@@ -126,7 +140,8 @@ function TemplateSection() {
       const getTargetTopPx = (node: HTMLElement) => {
         const containerRect = el.getBoundingClientRect();
         const logoRect = centerLogo.getBoundingClientRect();
-        const logoCenterY = logoRect.top - containerRect.top + logoRect.height / 2;
+        const logoCenterY =
+          logoRect.top - containerRect.top + logoRect.height / 2;
         const nodeRect = node.getBoundingClientRect();
         const nodeHeight = nodeRect.height || node.offsetHeight;
         return `${logoCenterY - nodeHeight / 2}px`;
@@ -143,8 +158,10 @@ function TemplateSection() {
       // Step 2 rings 初始（会在 Step2 起点启动循环）
       ringsInner.style.opacity = "0";
       ringsOuter.style.opacity = "0";
-      ringsInner.style.transform = "translate(-50%, -50%) scale(1)";
-      ringsOuter.style.transform = "translate(-50%, -50%) scale(1)";
+      ringsOuter2.style.opacity = "0";
+      ringsInner.style.transform = "translate(-50%, -50%) scale(0.5)";
+      ringsOuter.style.transform = "translate(-50%, -50%) scale(0.5)";
+      ringsOuter2.style.transform = "translate(-50%, -50%) scale(0.5)";
 
       const t = createTimeline({ autoplay: true });
 
@@ -225,33 +242,13 @@ function TemplateSection() {
 
       // rings 循环独立启动（不放进 timeline，避免 loop 卡住 timeline）
       t.add(
-        [ringsInner, ringsOuter],
+        [ringsInner, ringsOuter, ringsOuter2],
         {
           opacity: [0, 1],
           duration: 600,
           easing: "easeOutQuad",
           complete: () => {
-            // stagger(180)：内环先动、外环晚 180ms；双层交错涟漪
-            animate(ringsInner, {
-              // 波纹扩散：整体向外放大；并逐渐消散到透明
-              scale: [1, 1.14],
-              opacity: [1, 0],
-              duration: 900,
-              easing: "easeOutSine",
-              direction: "normal",
-              endDelay: 200,
-              loop: true,
-            });
-            animate(ringsOuter, {
-              scale: [1, 1.14],
-              opacity: [1, 0],
-              duration: 900,
-              delay: 180,
-              easing: "easeOutSine",
-              direction: "normal",
-              endDelay: 200,
-              loop: true,
-            });
+            el.setAttribute("data-rings-active", "true");
           },
         },
         3500,
@@ -377,6 +374,21 @@ function TemplateSection() {
           </svg>
         </div>
         <div className="template-rings-outter">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="286"
+            height="286"
+            viewBox="0 0 286 286"
+            fill="none"
+          >
+            <path
+              d="M142.729 0C221.556 0 285.458 63.902 285.458 142.729C285.458 221.556 221.556 285.458 142.729 285.458C63.902 285.458 0 221.556 0 142.729C0 63.902 63.902 0 142.729 0Z"
+              fill="white"
+              fill-opacity="0.4"
+            />
+          </svg>
+        </div>
+        <div className="template-rings-outter2">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="286"
