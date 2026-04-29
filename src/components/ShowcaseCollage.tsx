@@ -1,4 +1,8 @@
 import "./ShowcaseCollage.css";
+import { useLayoutEffect, useRef } from "react";
+
+import gsap from "gsap";
+import ScrollTrigger from "gsap/ScrollTrigger";
 
 import img202604131328041 from "../assets/pic/20260413132804-1.png";
 import imgChatGptImage202512291948051 from "../assets/pic/chatgpt-image-20251229194805-1.png";
@@ -7,9 +11,117 @@ import imgMaxOvcharenkoY7Ch3ClZbKcUnsplash1 from "../assets/pic/max-ovcharenko-y
 import img202604131332471 from "../assets/pic/20260413133247-1.png";
 import imgGiorgioTrovatoCwEgnAlfXcUnsplash1 from "../assets/pic/giorgio-trovato-cw-egnalfxc-unsplash-1.png";
 
+gsap.registerPlugin(ScrollTrigger);
+
 function ShowcaseCollage() {
+  const showcaseRef = useRef<HTMLElement | null>(null);
+
+  useLayoutEffect(() => {
+    const showcaseEl = showcaseRef.current;
+
+    if (!showcaseEl) return;
+
+    const headerEl = showcaseEl.querySelector<HTMLElement>(".showcase__header");
+    const glassCtaEl = showcaseEl.querySelector<HTMLElement>(".glass-cta");
+
+    const cardBottomEl = showcaseEl.querySelector<HTMLElement>(".card--bottom");
+    const cardLeftLowerEl =
+      showcaseEl.querySelector<HTMLElement>(".card--left-lower");
+    const cardRightLowerEl =
+      showcaseEl.querySelector<HTMLElement>(".card--right-lower");
+    const cardLeftUpperEl =
+      showcaseEl.querySelector<HTMLElement>(".card--left-upper");
+    const cardRightUpperEl =
+      showcaseEl.querySelector<HTMLElement>(".card--right-upper");
+    const cardCenterEl = showcaseEl.querySelector<HTMLElement>(".card--center");
+
+    if (
+      !headerEl ||
+      !glassCtaEl ||
+      !cardBottomEl ||
+      !cardLeftLowerEl ||
+      !cardRightLowerEl ||
+      !cardLeftUpperEl ||
+      !cardRightUpperEl ||
+      !cardCenterEl
+    ) {
+      return;
+    }
+    console.log(showcaseEl);
+    gsap.set(headerEl, { opacity: 1, y: 0 });
+
+    // folded -> expanded (size.md)
+    const tl = gsap.timeline({
+      defaults: { ease: "none" },
+      scrollTrigger: {
+        trigger: showcaseEl,
+        start: "top top",
+        end: "+=800",
+        pin: true,
+        scrub: true,
+        invalidateOnRefresh: true,
+      },
+    });
+
+    // Phase A: header fade out + move up
+    tl.to(headerEl, { opacity: 0, y: -120, duration: 0.25 }, 0);
+
+    // Phase B: cards + glass-cta expand
+    // Explicitly set each card's final left/top/rotation for deterministic layout.
+    tl.to(
+      cardBottomEl,
+      { left: 560, top: 382, rotation: 0, duration: 0.75 },
+      0.25,
+    )
+      .to(
+        cardLeftLowerEl,
+        { left: 80, top: 382, rotation: 0, duration: 0.75 },
+        0.25,
+      )
+      .to(
+        cardRightLowerEl,
+        { left: 1040, top: 382, rotation: 0, duration: 0.75 },
+        0.25,
+      )
+      .to(
+        cardLeftUpperEl,
+        { left: 80, top: 100, rotation: 0, duration: 0.75 },
+        0.25,
+      )
+      .to(
+        cardRightUpperEl,
+        { left: 1040, top: 100, rotation: 0, duration: 0.75 },
+        0.25,
+      )
+      .to(
+        cardCenterEl,
+        { left: 560, top: 100, rotation: 0, duration: 0.75 },
+        0.25,
+      );
+
+    tl.to(
+      glassCtaEl,
+      {
+        top: 582,
+        width: 1040,
+        height: 99,
+        duration: 0.75,
+      },
+      0.25,
+    );
+
+    // Ensure GSAP computes fresh positions after we pin.
+    ScrollTrigger.refresh();
+
+    const st = tl.scrollTrigger;
+    return () => {
+      st?.kill();
+      tl.kill();
+    };
+  }, []);
+
   return (
-    <section className="showcase" data-node-id="3224:357">
+    <section ref={showcaseRef} className="showcase" data-node-id="3224:357">
       <div className="showcase__header" data-node-id="3224:358">
         <h2 className="showcase__title" data-node-id="3224:359">
           See what okkslides creates in seconds
